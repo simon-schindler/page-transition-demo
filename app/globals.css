@@ -22,9 +22,7 @@
 html,body{
   width: 100%;
 }
-html{
-  overflow: hidden;
-}
+
 section{
   width: 100%;
   background: var(--background);
