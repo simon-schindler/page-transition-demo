@@ -9,7 +9,7 @@ export function Logo(){
                 </TransitionLink>
             </div>
             <div className={styles.version}>
-                v0.5.2
+                v0.5.3
             </div>
         </>
         
