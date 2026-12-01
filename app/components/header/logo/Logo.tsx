@@ -1,15 +1,19 @@
-import { TransitionLink } from "page-transition/css"
+import Link from "next/link"
 import styles from "./logoStyles.module.css"
+
 export function Logo(){
     return(
         <>
             <div className={styles.wrapper}>
-                <TransitionLink href="/">
+                <Link 
+                href="/"
+                scroll={false}
+                >
                 page-transition
-                </TransitionLink>
+                </Link>
             </div>
             <div className={styles.version}>
-                v0.5.3
+                v0.6.0
             </div>
         </>
         

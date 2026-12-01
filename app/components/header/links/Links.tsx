@@ -1,6 +1,6 @@
 "use client"
 
-import { TransitionLink } from "page-transition/css"
+import Link from "next/link"
 import { useActiveLink } from "page-transition"
 
 export function Links(){
@@ -17,9 +17,12 @@ export function Links(){
             {
                 links.map((link, i)=>(
                     <li key={i} ref={saveRef(link.href)}>
-                        <TransitionLink href={link.href}>
+                        <Link 
+                        href={link.href}
+                        scroll={false}
+                        >
                             {link.linkName}
-                        </TransitionLink>
+                        </Link>
                     </li>
                 ))
             }
