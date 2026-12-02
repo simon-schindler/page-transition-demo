@@ -5,7 +5,6 @@ import "./components/opacityTransitionStyles.css"
 
 import { TransitionProvider } from "page-transition"
 import { Header } from "./components/header/Header";
-import { InitProvider } from "./components/context/InitContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,16 +20,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={geistSans.variable}>
       <body>
-        <InitProvider>
-          <TransitionProvider
-          outside={<Header/>}
-          options={{
-            overlays: 1
-          }}
-          >
-            {children}
-          </TransitionProvider>
-        </InitProvider>
+        <TransitionProvider
+        outside={<Header/>}
+        options={{
+          overlays: 1
+        }}
+        >
+          {children}
+        </TransitionProvider>
+        
       </body>
     </html>
   );
