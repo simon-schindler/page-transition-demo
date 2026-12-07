@@ -13,7 +13,7 @@ export function Logo(){
                 </Link>
             </div>
             <div className={styles.version}>
-                v0.6.5
+                v0.7.0
             </div>
         </>
         
