@@ -11,13 +11,17 @@ import { MobilMenu } from './links/MobilMenu'
 
 export function Header(){
 
-    const [mobil, setMobil]=useState(false)
+    const [mobil, setMobil]=useState(true)
+    const [desktop, setDesktop]=useState(true)
     
     useEffect(()=>{
         const m = matchMedia("(max-width: 749px)")
+        
         setMobil(m.matches)
+        setDesktop(!m.matches)
         const handleChange=(e: MediaQueryListEvent)=>{
             setMobil(e.matches)
+            setDesktop(!e.matches)
             document.documentElement.style.setProperty('--animation', 'fadeIn 0.4s linear forwards')
         }
 
@@ -29,7 +33,10 @@ export function Header(){
         <header className={styles.header}>
             <Logo/>
             {
-                mobil ? <MobilMenu/> : <DesktopMenu/>
+                mobil && <MobilMenu/>
+            }
+            {
+                desktop && <DesktopMenu/>
             }
         </header>
     )

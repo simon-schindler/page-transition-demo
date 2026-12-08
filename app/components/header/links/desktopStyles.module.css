@@ -4,12 +4,12 @@
     padding-right: var(--padding);
     
     opacity: 0;
+    animation: var(--animation);
 }
 
 @media (min-width: 750px){
     .wrapper{
         opacity: 1;
-        animation: var(--animation);
     }
 }
 .wrapper ul{
