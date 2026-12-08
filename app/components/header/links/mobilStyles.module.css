@@ -4,7 +4,7 @@
     width: max-content;
     padding-right: var(--padding);
     
-    grid-column: 2;
+    grid-column: 3;
     justify-self: end;
 
     opacity: 1;
