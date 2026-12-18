@@ -44,7 +44,7 @@ opacity: 1;
     grid-gap: 1.5em; 
     
     opacity: 0;
-    transition: opacity 0.15s linear;
+    transition: opacity 0.15s var(--opacity);
 }
 .wrapper.open ul{
     opacity: 1;
