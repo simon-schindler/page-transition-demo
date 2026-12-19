@@ -3,7 +3,7 @@
   --foreground: #171717;
   --padding: 30px;
   --animation: none;
-  --opacity: cubic-bezier(0.5, 0.17, 0.65, 1);
+  --opacity: cubic-bezier(0.5, 0.17, 0.43, 1);
   --opacityDuration: 0.9s;
   --clipPath: cubic-bezier(0.3,0.1,0.3,1);
   --clipPathDuration: 2s;
