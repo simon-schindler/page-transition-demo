@@ -103,7 +103,7 @@
 [data-transition] .next-page.enter{
     animation: 
     enterPage var(--clipPathDuration) var(--clipPath) forwards,
-    enterPageWait 0s linear 2.9s forwards;
+    enterPageWait 0s linear 3.0s forwards;
 }
 
   
