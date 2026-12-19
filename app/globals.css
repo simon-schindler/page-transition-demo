@@ -5,7 +5,7 @@
   --animation: none;
   /*--opacity: cubic-bezier(0.4, 0.2, 0.3, 1);*/
   --opacity: cubic-bezier(0.2, 0.15, 0.3, 1);
-  --opacityDuration: 1.2s;
+  --opacityDuration: 1.4s;
   --clipPath: cubic-bezier(0.3,0.1,0.3,1);
   --clipPathDuration: 2s;
 }
