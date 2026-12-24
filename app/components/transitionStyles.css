@@ -1,0 +1,115 @@
+/* overlayOne */
+[data-transition] .overlay:nth-child(1){
+    position: fixed;
+    z-index: 98;
+    inset: 0;
+    background-color: #b9b9b9;
+
+    pointer-events: none;
+    opacity: 0;
+}
+@keyframes exitOverlayOne{
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
+[data-transition].exit .overlay:nth-child(1){ 
+   animation: exitOverlayOne 2s var(--opacity) forwards;
+}
+@keyframes enterOverlayOne{
+    to{
+        opacity: 0;
+    }
+}
+[data-transition].enter .overlay:nth-child(1){
+    opacity: 1;
+    animation: enterOverlayOne 0s linear 0s forwards; 
+}
+/* overlayTwo */
+[data-transition] .overlay:nth-child(2){
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background-color: var(--background);
+
+    clip-path: inset(100% 50% 0 50%);
+    
+    pointer-events: none;
+    will-change: opacity, clip-path;
+    opacity: 1;
+}
+@keyframes exitOverlayTwo{
+    from{
+        clip-path: inset(100% 50% 0 50%);
+    }
+    to{
+        clip-path: inset(0% 0 0 0);
+    }
+}
+[data-transition].exit .overlay:nth-child(2){
+    animation: exitOverlayTwo var(--clipPathDuration) var(--clipPath) forwards;
+}
+@keyframes enterOverlayTwo{
+    from{
+        opacity: 1;
+    }
+    to{
+        opacity: 0;
+    }
+}
+[data-transition].enter .overlay:nth-child(2){
+    clip-path: inset(0% 0 0 0);
+    animation: enterOverlayTwo var(--opacityDuration) var(--opacity) forwards;
+}
+
+[data-transition] .current-page{
+    z-index: 97;
+    opacity: 1;
+    scrollbar-width: none;
+}
+@keyframes exitPage{
+    to{
+        opacity: 0;
+    }
+}
+[data-transition] .current-page.exit{
+    animation: exitPage 0s ease 2.8s forwards;
+}
+
+
+[data-transition] .next-page{
+    opacity: 1;
+    z-index: 99;
+    clip-path: inset(100% 50% 0 50%);
+    will-change: clip-path;
+    scrollbar-width: none;
+}
+@keyframes enterPage{
+    0%{
+        clip-path: inset(100% 50% 0 50%);
+    }
+    100%{
+        clip-path: inset(0% 0 0 0);
+    }
+}
+@keyframes enterPageWait{
+    to{
+        opacity: 1;
+    }
+}
+[data-transition] .next-page.enter{
+    animation: 
+    enterPage var(--clipPathDuration) var(--clipPath) forwards,
+    enterPageWait 0s linear 3.1s forwards;
+}
+
+  
+
+
+
+
+
+

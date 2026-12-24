@@ -1,0 +1,47 @@
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --padding: 30px;
+  --animation: none;
+  --opacity: cubic-bezier(0.25, 0.25, 0, 1);
+  --opacityDuration: 1.7s;
+  --clipPath: cubic-bezier(0.3,0.1,0.3,1);
+  --clipPathDuration: 2s;
+}
+@media (min-width: 750px){
+  :root{
+    --padding: 60px;
+  }
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+  color: var(--foreground);
+  font-family: var(--font-geist-sans);
+}
+
+html,body{
+  width: 100%;
+}
+
+section{
+  width: 100%;
+  background: var(--background);
+}
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+.active{
+  opacity: 0.6;
+}
+.page-wrapper{
+  scrollbar-width: none;
+}
