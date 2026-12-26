@@ -17,7 +17,7 @@
     }
 }
 [data-transition].exit .overlay:nth-child(1){ 
-   animation: exitOverlayOne 1.5s var(--opacity) forwards;
+   animation: exitOverlayOne 2s var(--opacity) forwards;
 }
 @keyframes enterOverlayOne{
     to{
