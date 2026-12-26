@@ -1,0 +1,61 @@
+.wrapper{
+    position: absolute;
+    top: 25px;
+    width: max-content;
+    padding-right: var(--padding);
+    
+    grid-column: 3;
+    justify-self: end;
+
+    opacity: 1;
+    animation: var(--animation);
+}
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+@media (min-width: 750px){
+    .wrapper{
+        opacity: 0;
+    }
+}
+.button{
+    width: 50px;
+    aspect-ratio: 1;
+ 
+    font-size: 1.2rem;
+    background: none;
+    border: none;
+    
+    opacity: 1;
+    
+}
+.button.open{
+opacity: 1;
+}
+.wrapper ul{
+    padding-top: 0.5em;
+    display: grid;
+    grid-auto-flow: row;
+    grid-gap: 1.5em; 
+    
+    opacity: 0;
+    transition: opacity 0.15s var(--opacity);
+}
+.wrapper.open ul{
+    opacity: 1;
+}
+.wrapper li{
+    list-style: none;
+    
+}
+.wrapper a{
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: black;
+}
+

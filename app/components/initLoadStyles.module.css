@@ -1,0 +1,13 @@
+.div{
+    position: fixed;
+    z-index: 101;
+    inset: 0;
+    background: var(--background);
+
+    opacity: 1;
+    transition: opacity var(--opacityDuration) var(--opacity);
+    pointer-events: none;
+}
+.loaded{
+    opacity: 0;
+}
