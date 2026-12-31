@@ -6,7 +6,7 @@ export function TopPage({headline}:{headline: string}){
         className={styles.section}
         >
             <img 
-            src="/bg.png" 
+            src="/page-transition-demo/bg.png" 
             className={styles.img}
             alt=""
             />

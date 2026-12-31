@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  preload('/bg.png',{
+  preload('/page-transition-demo/bg.png',{
     as:'image'
   })
   return (
