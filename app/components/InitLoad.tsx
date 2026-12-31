@@ -10,7 +10,7 @@ export function InitLoad(){
     const [loaded, setLoaded]=useState(false)
 
     useEffect(()=>{
-        if(promises.current){
+        if(promises.current.length > 0){
             Promise.all(promises.current).finally(()=>{
                 setLoaded(true)
             })
