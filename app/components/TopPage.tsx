@@ -5,6 +5,11 @@ export function TopPage({headline}:{headline: string}){
         <section 
         className={styles.section}
         >
+            <img 
+            src="/bg.png" 
+            className={styles.img}
+            alt=""
+            />
             <Headline headline={headline}/>
         </section>
     )

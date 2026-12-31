@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import "./components/transitionStyles.css"
@@ -18,6 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  preload('/bg.png',{
+    as:'image'
+  })
   return (
     <html lang="en" className={geistSans.variable}>
       <body>
