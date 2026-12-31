@@ -1,10 +1,11 @@
 "use client"
 import { useEffect, useState } from "react"
 import styles from "./initLoadStyles.module.css"
-import { usePreloadContext } from "./context/PreloadContext"
+
+import { usePreloader } from "./preload/usePreloader"
 
 export function InitLoad(){
-    const { promises, finish }=usePreloadContext()
+    const promises =usePreloader(['/page-transition-demo/bg.png'])
     
     const [loaded, setLoaded]=useState(false)
 
@@ -12,7 +13,6 @@ export function InitLoad(){
         if(promises.current){
             Promise.all(promises.current).finally(()=>{
                 setLoaded(true)
-                finish.current=true
             })
         }else{
             setLoaded(true)

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { preload } from "react-dom";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import "./components/transitionStyles.css"
 
 import { TransitionProvider } from "page-transition"
 import { Header } from "./components/header/Header";
-import { PreloadContextProvider } from "./components/context/PreloadContext";
 import { InitLoad } from "./components/InitLoad";
 
 const geistSans = Geist({
@@ -20,23 +18,19 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  preload('/page-transition-demo/bg.png',{
-    as:'image'
-  })
+  
   return (
     <html lang="en" className={geistSans.variable}>
       <body>
-        <PreloadContextProvider>
-          <InitLoad/>
-          <TransitionProvider
-          outside={<Header/>}
-          options={{
-            overlays: 2
-          }}
-          >
-            {children}
-          </TransitionProvider>
-        </PreloadContextProvider>
+        <InitLoad/>
+        <TransitionProvider
+        outside={<Header/>}
+        options={{
+          overlays: 2
+        }}
+        >
+          {children}
+        </TransitionProvider>
       </body>
     </html>
   );
