@@ -6,7 +6,7 @@ import { usePreloadContext } from "./context/PreloadContext"
 
 export function TopPage({headline}:{headline: string}){
     
-    const { promises }=usePreloadContext()
+    const { promises, finish }=usePreloadContext()
 
     
     return(
@@ -15,7 +15,7 @@ export function TopPage({headline}:{headline: string}){
         >
             <img 
             ref={(el)=>{
-                if (!el) return
+                if (!el || finish.current) return
 
                 const promise = el.decode()
                 promises.current?.push(promise)

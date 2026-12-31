@@ -3,6 +3,7 @@ import { createContext, useContext, useRef } from "react"
 import type { ReactNode, RefObject } from "react"
 interface ContextProps{
     promises: RefObject<(Promise<void>[])|null>
+    finish: RefObject<boolean>
 }
 const PreloadContext = createContext<ContextProps|null>(null)
 
@@ -14,8 +15,9 @@ export function usePreloadContext(){
 
 export function PreloadContextProvider({children}:{children:ReactNode}){
     const promises =useRef(null)
+    const finish = useRef(false)
     return(
-        <PreloadContext value={{promises}}>
+        <PreloadContext value={{promises, finish}}>
             {children}
         </PreloadContext>
     )

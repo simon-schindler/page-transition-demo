@@ -4,14 +4,15 @@ import styles from "./initLoadStyles.module.css"
 import { usePreloadContext } from "./context/PreloadContext"
 
 export function InitLoad(){
-    const { promises }=usePreloadContext()
+    const { promises, finish }=usePreloadContext()
     
     const [loaded, setLoaded]=useState(false)
 
     useEffect(()=>{
         if(promises.current){
-            Promise.all(promises.current).then(()=>{
+            Promise.all(promises.current).finally(()=>{
                 setLoaded(true)
+                finish.current=true
             })
         }else{
             setLoaded(true)
