@@ -6,6 +6,7 @@ import "./components/transitionStyles.css"
 
 import { TransitionProvider } from "page-transition"
 import { Header } from "./components/header/Header";
+import { PreloadContextProvider } from "./components/context/PreloadContext";
 import { InitLoad } from "./components/InitLoad";
 
 const geistSans = Geist({
@@ -25,16 +26,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={geistSans.variable}>
       <body>
-        <InitLoad/>
-        <TransitionProvider
-        outside={<Header/>}
-        options={{
-          overlays: 2
-        }}
-        >
-          {children}
-        </TransitionProvider>
-        
+        <PreloadContextProvider>
+          <InitLoad/>
+          <TransitionProvider
+          outside={<Header/>}
+          options={{
+            overlays: 2
+          }}
+          >
+            {children}
+          </TransitionProvider>
+        </PreloadContextProvider>
       </body>
     </html>
   );
