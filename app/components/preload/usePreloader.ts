@@ -10,7 +10,9 @@ export function usePreloader(srcs:string[]):RefObject<Promise<void>[]>{
         promises.current = srcs.map((src)=>{
             const image = new Image()
             image.src = src
-            return image.decode()
+            return image.decode().catch((error)=>{
+                throw new Error(`Image: ${src} decode Error`,{cause: error})
+            })
         })
     },[])
 
